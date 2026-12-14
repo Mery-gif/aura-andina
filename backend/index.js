@@ -24,16 +24,11 @@ const origenesPermitidos = [
 ];
 
 app.use(cors({
-    origin: function (origin, callback) {
-        if (!origin || origenesPermitidos.includes(origin)) {
-            callback(null, true);
-        } else {
-            callback(new Error("Origen no permitido por CORS"));
-        }
-    },
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    origin: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 app.use(express.json());
 
 // Rutas de mochilas

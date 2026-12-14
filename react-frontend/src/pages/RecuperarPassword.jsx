@@ -18,7 +18,7 @@ function RecuperarPassword() {
 
         try {
             const respuesta = await fetch(
-                "http://localhost:3001/api/recuperacion/solicitar",
+                "https://aura-andina-backend.onrender.com/api/recuperacion/solicitar",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -51,7 +51,7 @@ function RecuperarPassword() {
 
         try {
             const respuesta = await fetch(
-                "http://localhost:3001/api/recuperacion/restablecer",
+                "https://aura-andina-backend.onrender.com/api/recuperacion/restablecer",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
