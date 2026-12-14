@@ -280,4 +280,23 @@ router.patch("/:id/restaurar", async (req, res) => {
     }
 });
 
+// REGISTRAR CIERRE DE SESIÓN
+router.post("/logout", async (req, res) => {
+    try {
+        const token = (req.get("authorization") || "").replace("Bearer ", "");
+        const { id_usuario } = jwt.verify(token, process.env.JWT_SECRET);
+
+        await conexion.query(
+            `INSERT INTO registro_accesos
+             (id_usuario, ip, navegador, evento, fecha_hora)
+             VALUES (?, ?, ?, ?, NOW())`,
+            [id_usuario, req.ip, req.get("user-agent") || "Desconocido", "Cierre de sesión"]
+        );
+
+        res.json({ mensaje: "Sesión cerrada" });
+    } catch (error) {
+        res.status(401).json({ mensaje: "Token inválido o vencido" });
+    }
+});
+
 export default router;
