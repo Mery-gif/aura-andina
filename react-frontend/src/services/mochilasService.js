@@ -1,10 +1,12 @@
 
-const API_URL = "http://localhost:3001/api/mochilas";
+import { API_URL } from "./api";
+
+const RUTA = `${API_URL}/api/mochilas`;
 
 // Obtener mochilas
 export async function obtenerMochilas(inactivas = false) {
     const respuesta = await fetch(
-        `${API_URL}${inactivas ? "?inactivas=true" : ""}`
+        `${RUTA}${inactivas ? "?inactivas=true" : ""}`
     );
 
     if (!respuesta.ok) {
@@ -16,7 +18,7 @@ export async function obtenerMochilas(inactivas = false) {
 
 // Registrar mochila
 export async function registrarMochila(mochila) {
-    const respuesta = await fetch(API_URL, {
+    const respuesta = await fetch(RUTA, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -35,7 +37,7 @@ export async function registrarMochila(mochila) {
 
 // Actualizar mochila
 export async function actualizarMochila(id, mochila) {
-    const respuesta = await fetch(`${API_URL}/${id}`, {
+    const respuesta = await fetch(`${RUTA}/${id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json"
@@ -52,9 +54,9 @@ export async function actualizarMochila(id, mochila) {
     return datos;
 }
 
-// Eliminar lógicamente una mochila
+// Desactivar mochila
 export async function eliminarMochila(id) {
-    const respuesta = await fetch(`${API_URL}/${id}`, {
+    const respuesta = await fetch(`${RUTA}/${id}`, {
         method: "DELETE"
     });
 
@@ -69,10 +71,9 @@ export async function eliminarMochila(id) {
 
 // Restaurar mochila
 export async function restaurarMochila(id) {
-    const respuesta = await fetch(
-        `${API_URL}/${id}/restaurar`,
-        { method: "PATCH" }
-    );
+    const respuesta = await fetch(`${RUTA}/${id}/restaurar`, {
+        method: "PATCH"
+    });
 
     const datos = await respuesta.json();
 

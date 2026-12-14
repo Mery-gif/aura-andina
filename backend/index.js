@@ -18,7 +18,22 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
+const origenesPermitidos = [
+    "https://aura-andina.vercel.app",
+    "http://localhost:5173"
+];
+
+app.use(cors({
+    origin: function (origin, callback) {
+        if (!origin || origenesPermitidos.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Origen no permitido por CORS"));
+        }
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 app.use(express.json());
 
 // Rutas de mochilas

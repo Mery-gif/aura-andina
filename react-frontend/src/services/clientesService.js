@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3001/api/clientes";
+const API_URL = import.meta.env.VITE_API_URL;
 
 // Obtener clientes activos o inactivos
 export async function obtenerClientes(inactivos = false) {

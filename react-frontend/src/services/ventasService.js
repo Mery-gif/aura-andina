@@ -1,5 +1,4 @@
-
-const API_URL = "http://localhost:3001/api/ventas";
+const API_URL = import.meta.env.VITE_API_URL;
 
 // Obtener ventas activas o anuladas
 export async function obtenerVentas(anuladas = false) {

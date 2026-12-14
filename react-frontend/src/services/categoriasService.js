@@ -1,6 +1,4 @@
-
-const API_URL = "http://localhost:3001/api/categorias";
-
+const API_URL = import.meta.env.VITE_API_URL;
 // Obtener categorías activas o inactivas
 export async function obtenerCategorias(inactivas = false) {
     const respuesta = await fetch(
