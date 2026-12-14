@@ -1,10 +1,12 @@
 
-const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL } from "./api";
+
+const RUTA = `${API_URL}/api/clientes`;
 
 // Obtener clientes activos o inactivos
 export async function obtenerClientes(inactivos = false) {
     const respuesta = await fetch(
-        `${API_URL}${inactivos ? "?inactivas=true" : ""}`
+        `${RUTA}${inactivos ? "?inactivas=true" : ""}`
     );
 
     if (!respuesta.ok) {
@@ -16,7 +18,7 @@ export async function obtenerClientes(inactivos = false) {
 
 // Registrar cliente
 export async function registrarCliente(cliente) {
-    const respuesta = await fetch(API_URL, {
+    const respuesta = await fetch(RUTA, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -35,7 +37,7 @@ export async function registrarCliente(cliente) {
 
 // Actualizar cliente
 export async function actualizarCliente(id, cliente) {
-    const respuesta = await fetch(`${API_URL}/${id}`, {
+    const respuesta = await fetch(`${RUTA}/${id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json"
@@ -54,7 +56,7 @@ export async function actualizarCliente(id, cliente) {
 
 // Desactivar cliente
 export async function eliminarCliente(id) {
-    const respuesta = await fetch(`${API_URL}/${id}`, {
+    const respuesta = await fetch(`${RUTA}/${id}`, {
         method: "DELETE"
     });
 
@@ -69,7 +71,7 @@ export async function eliminarCliente(id) {
 
 // Restaurar cliente
 export async function restaurarCliente(id) {
-    const respuesta = await fetch(`${API_URL}/${id}/restaurar`, {
+    const respuesta = await fetch(`${RUTA}/${id}/restaurar`, {
         method: "PATCH"
     });
 

@@ -1,8 +1,12 @@
-const API_URL = import.meta.env.VITE_API_URL;
+
+import { API_URL } from "./api";
+
+const RUTA = `${API_URL}/api/categorias`;
+
 // Obtener categorías activas o inactivas
 export async function obtenerCategorias(inactivas = false) {
     const respuesta = await fetch(
-        `${API_URL}${inactivas ? "?inactivas=true" : ""}`
+        `${RUTA}${inactivas ? "?inactivas=true" : ""}`
     );
 
     if (!respuesta.ok) {
@@ -14,7 +18,7 @@ export async function obtenerCategorias(inactivas = false) {
 
 // Registrar una categoría
 export async function registrarCategoria(categoria) {
-    const respuesta = await fetch(API_URL, {
+    const respuesta = await fetch(RUTA, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -33,7 +37,7 @@ export async function registrarCategoria(categoria) {
 
 // Actualizar una categoría
 export async function actualizarCategoria(id, categoria) {
-    const respuesta = await fetch(`${API_URL}/${id}`, {
+    const respuesta = await fetch(`${RUTA}/${id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json"
@@ -52,7 +56,7 @@ export async function actualizarCategoria(id, categoria) {
 
 // Desactivar una categoría
 export async function eliminarCategoria(id) {
-    const respuesta = await fetch(`${API_URL}/${id}`, {
+    const respuesta = await fetch(`${RUTA}/${id}`, {
         method: "DELETE"
     });
 
@@ -67,7 +71,7 @@ export async function eliminarCategoria(id) {
 
 // Restaurar una categoría
 export async function restaurarCategoria(id) {
-    const respuesta = await fetch(`${API_URL}/${id}/restaurar`, {
+    const respuesta = await fetch(`${RUTA}/${id}/restaurar`, {
         method: "PATCH"
     });
 

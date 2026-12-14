@@ -1,9 +1,12 @@
-const API_URL = import.meta.env.VITE_API_URL;
+
+import { API_URL } from "./api";
+
+const RUTA = `${API_URL}/api/ventas`;
 
 // Obtener ventas activas o anuladas
 export async function obtenerVentas(anuladas = false) {
     const respuesta = await fetch(
-        `${API_URL}${anuladas ? "?anuladas=true" : ""}`
+        `${RUTA}${anuladas ? "?anuladas=true" : ""}`
     );
 
     if (!respuesta.ok) {
@@ -15,7 +18,7 @@ export async function obtenerVentas(anuladas = false) {
 
 // Registrar una venta
 export async function registrarVenta(venta) {
-    const respuesta = await fetch(API_URL, {
+    const respuesta = await fetch(RUTA, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -34,7 +37,7 @@ export async function registrarVenta(venta) {
 
 // Consultar el detalle de una venta
 export async function obtenerVentaPorId(id) {
-    const respuesta = await fetch(`${API_URL}/${id}`);
+    const respuesta = await fetch(`${RUTA}/${id}`);
 
     const datos = await respuesta.json();
 
@@ -47,7 +50,7 @@ export async function obtenerVentaPorId(id) {
 
 // Anular una venta
 export async function anularVenta(id) {
-    const respuesta = await fetch(`${API_URL}/${id}/anular`, {
+    const respuesta = await fetch(`${RUTA}/${id}/anular`, {
         method: "PATCH"
     });
 
