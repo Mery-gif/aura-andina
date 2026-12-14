@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { iniciarSesion } from "../services/usuariosService";
 
@@ -7,18 +6,17 @@ function Login({ onLogin }) {
     const [password, setPassword] = useState("");
     const [mensaje, setMensaje] = useState("");
     const [cargando, setCargando] = useState(false);
-    
-const [numero1] = useState(() => Math.floor(Math.random() * 8) + 2);
-const [numero2] = useState(() => Math.floor(Math.random() * 8) + 1);
-const [respuestaCaptcha, setRespuestaCaptcha] = useState("");
 
+    const [numero1] = useState(() => Math.floor(Math.random() * 8) + 2);
+    const [numero2] = useState(() => Math.floor(Math.random() * 8) + 1);
+    const [respuestaCaptcha, setRespuestaCaptcha] = useState("");
 
     const manejarLogin = async (e) => {
         e.preventDefault();
         if (Number(respuestaCaptcha) !== numero1 + numero2) {
-    setMensaje("CAPTCHA incorrecto. Resuelve nuevamente la operación.");
-    return;
-}
+            setMensaje("CAPTCHA incorrecto. Resuelve nuevamente la operación.");
+            return;
+        }
         setMensaje("");
         setCargando(true);
 
@@ -62,20 +60,19 @@ const [respuestaCaptcha, setRespuestaCaptcha] = useState("");
                     required
                 />
 
-<label>Verificación CAPTCHA</label>
+                <label>Verificación CAPTCHA</label>
 
-<p>
-  ¿Cuánto es {numero1} + {numero2}?
-</p>
+                <p>
+                    ¿Cuánto es {numero1} + {numero2}?
+                </p>
 
-<input
-  type="number"
-  value={respuestaCaptcha}
-  onChange={(e) => setRespuestaCaptcha(e.target.value)}
-  placeholder="Escribe el resultado"
-  required
-/>
-
+                <input
+                    type="number"
+                    value={respuestaCaptcha}
+                    onChange={(e) => setRespuestaCaptcha(e.target.value)}
+                    placeholder="Escribe el resultado"
+                    required
+                />
 
                 {mensaje && (
                     <div className="login-error">
@@ -87,12 +84,14 @@ const [respuestaCaptcha, setRespuestaCaptcha] = useState("");
                     {cargando ? "Ingresando..." : "Ingresar"}
                 </button>
                 <button
-    type="button"
-    className="btn-secundario"
-    onClick={() => window.location.href = "/?recuperar=1"}
->
-    ¿Olvidaste tu contraseña?
-</button>
+                    type="button"
+                    className="btn-secundario"
+                    onClick={() => {
+                        window.location.href = "/?recuperar=1";
+                    }}
+                >
+                    ¿Olvidaste tu contraseña?
+                </button>
             </form>
         </div>
     );
