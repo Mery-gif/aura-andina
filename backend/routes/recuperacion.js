@@ -1,18 +1,12 @@
 
 import express from "express";
 import crypto from "crypto";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import conexion from "../config/database.js";
 
 const router = express.Router();
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 // Solicitar recuperación
 router.post("/solicitar", async (req, res) => {
@@ -53,12 +47,17 @@ router.post("/solicitar", async (req, res) => {
 
         const enlace = `${process.env.FRONTEND_URL}/?token=${token}`;
 
-        await transporter.sendMail({
-            from: process.env.EMAIL_USER,
-            to: correo,
-            subject: "Recuperación de contraseña - Aura Andina",
-            text: `Para cambiar tu contraseña, abre este enlace: ${enlace}. El enlace vence en 15 minutos. Si no solicitaste este cambio, ignora este mensaje.`
-        });
+        const { data, error } = await resend.emails.send({
+    from: "Aura Andina <onboarding@resend.dev>",
+    to: [correo],
+    subject: "Recuperación de contraseña - Aura Andina",
+    text: 'Para cambiar tu contraseña, abre este enlace: ${enlace}. El enlace vence en 15 minutos. Si no solicitaste este cambio, ignora este mensaje.'
+});
+
+if (error) {
+    console.error("Error de Resend:", error);
+    throw new Error("No se pudo enviar el correo");
+}
 
         res.json({
             mensaje: "Si el correo está registrado, recibirás instrucciones."
