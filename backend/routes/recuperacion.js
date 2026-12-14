@@ -46,6 +46,18 @@ router.post("/solicitar", async (req, res) => {
         );
 
         const enlace = `${process.env.FRONTEND_URL}/?token=${token}`;
+        await transporter.sendMail({
+    from: '"Aura Andina" <${process.env.EMAIL_USER}>',
+    to: correo,
+    subject: "Recuperación de contraseña - Aura Andina",
+    html: `
+        <h2>Aura Andina</h2>
+        <p>Has solicitado recuperar tu contraseña.</p>
+        <p>Haz clic en el siguiente enlace para cambiarla:</p>
+        <a href="${enlace}">Recuperar contraseña</a>
+        <p>Este enlace vence en 15 minutos.</p>
+    `
+});
 
         const { data, error } = await resend.emails.send({
     from: "Aura Andina <onboarding@resend.dev>",
