@@ -59,6 +59,6 @@ app.get("/api/estado", async (req, res) => {
 
 const PORT = process.env.PORT || 3001;
 
-app.listen(PORT, () => {
-    console.log(`Servidor Aura Andina funcionando en http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Servidor funcionando en puerto ${PORT}`);
 });
