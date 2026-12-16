@@ -1,5 +1,7 @@
-
 import { useEffect, useState } from "react";
+import { API_URL } from "../services/api";
+
+const BASE_URL = (API_URL || "https://aura-andina-backend.onrender.com").replace(/\/+$/, "");
 
 function Accesos() {
   const [registros, setRegistros] = useState([]);
@@ -8,7 +10,7 @@ function Accesos() {
   useEffect(() => {
     const cargarAccesos = async () => {
       try {
-        const respuesta = await fetch("http://localhost:3001/api/accesos");
+        const respuesta = await fetch(`${BASE_URL}/api/accesos`);
 
         if (!respuesta.ok) {
           throw new Error("No se pudieron cargar los accesos");
