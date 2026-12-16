@@ -12,6 +12,7 @@ import Login from "./pages/Login";
 import Usuarios from "./pages/Usuarios";
 import Accesos from "./pages/Accesos";
 import RecuperarPassword from "./pages/RecuperarPassword";
+import { cerrarSesionAPI } from "./services/usuariosService";
 
 import {
   obtenerMochilas,
@@ -66,12 +67,18 @@ const manejarLogin = (resultado) => {
 };
 
 // Cerrar sesión
-const cerrarSesion = () => {
-  localStorage.removeItem("token");
-  localStorage.removeItem("usuario");
-
-  setUsuarioActual(null);
-  setPagina("Inicio");
+const cerrarSesion = async () => {
+  try {
+    const token = localStorage.getItem("token");
+    await cerrarSesionAPI(token, usuarioActual?.id_usuario);
+  } catch (error) {
+    console.error("No se pudo registrar la salida:", error);
+  } finally {
+    localStorage.removeItem("token");
+    localStorage.removeItem("usuario");
+    setUsuarioActual(null);
+    setPagina("Inicio");
+  }
 };
 
   // Cargar mochilas activas e inactivas desde MySQL

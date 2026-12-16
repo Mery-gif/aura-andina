@@ -1,10 +1,9 @@
-
 import { API_URL } from "./api";
 
-const RUTA = `${API_URL}/api/usuarios`;
+const RUTA = API_URL + "/api/usuarios";
 
 export const iniciarSesion = async (datos) => {
-    const respuesta = await fetch(`${RUTA}/login`, {
+    const respuesta = await fetch(RUTA + "/login", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -22,7 +21,7 @@ export const iniciarSesion = async (datos) => {
 };
 
 export const registrarUsuario = async (datos) => {
-    const respuesta = await fetch(`${RUTA}/registrar`, {
+    const respuesta = await fetch(RUTA + "/registrar", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -41,7 +40,7 @@ export const registrarUsuario = async (datos) => {
 
 export const obtenerUsuarios = async (inactivas = false) => {
     const respuesta = await fetch(
-        `${RUTA}${inactivas ? "?inactivas=true" : ""}`
+        RUTA + (inactivas ? "?inactivas=true" : "")
     );
 
     if (!respuesta.ok) {
@@ -52,7 +51,7 @@ export const obtenerUsuarios = async (inactivas = false) => {
 };
 
 export const desactivarUsuario = async (id) => {
-    const respuesta = await fetch(`${RUTA}/${id}/desactivar`, {
+    const respuesta = await fetch(RUTA + "/" + id + "/desactivar", {
         method: "PATCH"
     });
 
@@ -66,7 +65,7 @@ export const desactivarUsuario = async (id) => {
 };
 
 export const restaurarUsuario = async (id) => {
-    const respuesta = await fetch(`${RUTA}/${id}/restaurar`, {
+    const respuesta = await fetch(RUTA + "/" + id + "/restaurar", {
         method: "PATCH"
     });
 
@@ -77,4 +76,22 @@ export const restaurarUsuario = async (id) => {
     }
 
     return resultado;
+};
+
+export const cerrarSesionAPI = async (token, idUsuario) => {
+    if (!token && !idUsuario) return;
+
+    const headers = {
+        "Content-Type": "application/json"
+    };
+
+    if (token) {
+        headers.Authorization = "Bearer " + token;
+    }
+
+    await fetch(RUTA + "/logout", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ id_usuario: idUsuario })
+    });
 };

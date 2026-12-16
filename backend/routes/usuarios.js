@@ -1,4 +1,3 @@
-
 import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -109,25 +108,23 @@ router.post("/login", async (req, res) => {
             });
         }
 
-        // Comparar contraseña con el hash guardado
         const coincide = await bcrypt.compare(
             password,
             usuario.password_hash
         );
 
         if (!coincide) {
-
-await conexion.query(
-    `INSERT INTO registro_accesos
-    (id_usuario, ip, navegador, evento, fecha_hora)
-    VALUES (?, ?, ?, ?, NOW())`,
-    [
-        usuario.id_usuario,
-        req.ip,
-        req.get("user-agent") || "Desconocido",
-        "Intento de inicio de sesión fallido"
-    ]
-);
+            await conexion.query(
+                `INSERT INTO registro_accesos
+                (id_usuario, ip, navegador, evento, fecha_hora)
+                VALUES (?, ?, ?, ?, NOW())`,
+                [
+                    usuario.id_usuario,
+                    req.ip,
+                    req.get("user-agent") || "Desconocido",
+                    "Intento fallido"
+                ]
+            );
 
             const intentos = Number(usuario.intentos_fallidos || 0) + 1;
 
@@ -151,11 +148,10 @@ await conexion.query(
             );
 
             return res.status(401).json({
-                mensaje: `Contraseña incorrecta. Intento ${intentos} de 3`
+                mensaje: "Contraseña incorrecta. Intento " + intentos + " de 3"
             });
         }
 
-        // Restablecer intentos después de iniciar sesión correctamente
         await conexion.query(
             `UPDATE usuarios
              SET intentos_fallidos = 0, bloqueado_hasta = NULL
@@ -163,19 +159,18 @@ await conexion.query(
             [usuario.id_usuario]
         );
 
-// Registrar inicio de sesión exitoso
+        // Registrar ingreso del usuario
         await conexion.query(
             `INSERT INTO registro_accesos
             (id_usuario, ip, navegador, evento, fecha_hora)
             VALUES (?, ?, ?, ?, NOW())`,
             [
-               usuario.id_usuario,
-               req.ip,
-               req.get("user-agent") || "Desconocido",
-               "Inicio de sesión exitoso"
+                usuario.id_usuario,
+                req.ip,
+                req.get("user-agent") || "Desconocido",
+                "ingreso"
             ]
         );
-
 
         const token = jwt.sign(
             {
@@ -280,20 +275,38 @@ router.patch("/:id/restaurar", async (req, res) => {
     }
 });
 
-// REGISTRAR CIERRE DE SESIÓN
+// REGISTRAR SALIDA (CIERRE DE SESIÓN)
 router.post("/logout", async (req, res) => {
     try {
-        const token = (req.get("authorization") || "").replace("Bearer ", "");
-        const { id_usuario } = jwt.verify(token, process.env.JWT_SECRET);
+        const authHeader = req.get("authorization") || "";
+        const token = authHeader.startsWith("Bearer ")
+            ? authHeader.slice(7).trim()
+            : authHeader.trim();
+
+        let idUsuario = req.body?.id_usuario || null;
+
+        if (token) {
+            const decodificado = jwt.verify(token, process.env.JWT_SECRET);
+            idUsuario = decodificado.id_usuario || idUsuario;
+        }
+
+        if (!idUsuario) {
+            return res.status(400).json({ mensaje: "No se pudo identificar al usuario" });
+        }
 
         await conexion.query(
             `INSERT INTO registro_accesos
              (id_usuario, ip, navegador, evento, fecha_hora)
              VALUES (?, ?, ?, ?, NOW())`,
-            [id_usuario, req.ip, req.get("user-agent") || "Desconocido", "Cierre de sesión"]
+            [
+                idUsuario,
+                req.ip,
+                req.get("user-agent") || "Desconocido",
+                "salida"
+            ]
         );
 
-        res.json({ mensaje: "Sesión cerrada" });
+        res.json({ mensaje: "Salida registrada correctamente" });
     } catch (error) {
         res.status(401).json({ mensaje: "Token inválido o vencido" });
     }

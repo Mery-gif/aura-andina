@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -17,6 +16,7 @@ import swaggerSpec from "./swagger.js";
 dotenv.config();
 
 const app = express();
+app.set("trust proxy", true);
 
 const origenesPermitidos = [
     "https://aura-andina.vercel.app",
@@ -70,5 +70,5 @@ app.get("/api/estado", async (req, res) => {
 const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Servidor funcionando en puerto ${PORT}`);
+    console.log('Servidor funcionando en puerto ${PORT}');
 });
